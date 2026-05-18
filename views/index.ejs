@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <style>
+    body { background: #121212; color: #fff; font-family: sans-serif; padding: 20px; }
+    .card { background: #1e1e1e; padding: 15px; margin-bottom: 10px; border-radius: 6px; border-left: 4px solid #00ffcc; }
+    input, textarea, select, button { display: block; width: 100%; max-width: 400px; margin-bottom: 10px; padding: 8px; }
+  </style>
+</</head>
+<body>
+  <h1><%= title %> [Backend Control Panel]</h1>
+  
+  <h2>Add New Quest</h2>
+  <form action="/quests/add" method="POST">
+    <input type="text" name="title" placeholder="Quest Title" required>
+    <textarea name="description" placeholder="Details..." required></textarea>
+    <input type="number" name="points" placeholder="XP Points" required>
+    <select name="category">
+      <option value="Governance">Governance</option>
+      <option value="Development">Development</option>
+      <option value="Marketing">Marketing</option>
+      <option value="Community">Community</option>
+    </select>
+    <button type="submit" style="background:#00ffcc; color:#000; font-weight:bold;">Deploy Quest to DB</button>
+  </form>
+
+  <h2>Active DB Quests</h2>
+  <% if(localQuests.length === 0) { %> <p>No active quests found in database.</p> <% } %>
+  <% localQuests.forEach(quest => { %>
+    <div class="card">
+      <h3><%= quest.title %> (<%= quest.points %> XP)</h3>
+      <p><%= quest.description %></p>
+      <small>Category: <strong><%= quest.category %></strong> | Status: <%= quest.status %></small>
+    </div>
+  <% }) %>
+</body>
+</html>
